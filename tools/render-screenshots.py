@@ -112,7 +112,6 @@ glasshouse(d,668,86,330,150)
 d.line([(-20,560),(420,430),(760,470),(1044,400)],fill=(110,205,230),width=64,joint="curve")
 d.line([(-20,560),(420,430),(760,470),(1044,400)],fill=(255,255,255),width=3)
 for i in range(7): d.rectangle([452+i*17,398,466+i*17,470],fill=(170,115,60),outline=INK)  # bridge planks
-sign(d,880,522,"bridge creaks: ring 140",15)
 gravel_band(d,[(120,300),(430,330),(700,290),(930,250)],58)
 moss_patch(d,250,380,300,86)
 sign(d,252,452,"MOSS = SILENT",15,fill=(220,255,235))
@@ -121,7 +120,6 @@ d.ellipse([70,150,300,300],fill=(150,215,228),outline=(46,111,121),width=5)
 d.ellipse([120,185,250,268],fill=(190,235,248),outline=(46,111,121),width=3)
 for a in range(0,360,30):
     d.line([(185,226),(185+math.cos(math.radians(a))*52,226+math.sin(math.radians(a))*34)],fill=(255,255,255),width=3)
-sign(d,185,140,"fountain masks gravel",15)
 hedge(d,560,360,230,64,rnd)
 sign(d,675,442,"BELL HEDGE · brush = -$45 + ring",15)
 hedge(d,96,470,190,58,rnd)
@@ -147,7 +145,19 @@ actor(d,400,424,GREEN,(13,92,70),"YOU · frozen on moss")
 sign(d,400,500,"she heard the gravel, not you",16)
 # belief ghost where she last heard steps
 d.ellipse([560,296,604,340],outline=(255,77,109),width=4)
-sign(d,582,282,"ghost: last heard",14,fill=(255,230,235))
+sign(d,582,282,"ghost: she searches the wrong spot",14,fill=(255,230,235))
+# footprint trail on gravel with its price
+for i in range(9):
+    fx,fy=470+i*26,322-i*4
+    d.ellipse([fx-7,fy-4,fx+7,fy+4],fill=(120,90,40))
+sign(d,575,352,"your prints betray you: -$40",14,fill=(255,230,220))
+# second warden foreground, cone sweeping canal bridge
+cone(d,858,478,math.pi*1.02,230)
+actor(d,858,478,(160,60,40),GOLD,"TOMAS 18% · bridge patrol")
+# near-miss recovery banner, in-world ribbon under the sky
+d.rounded_rectangle([262,86,762,124],12,fill=(255,247,221),outline=RED,width=3)
+d.text((512,105),"NEAR MISS — wary 76% -> 41% cooling on moss",
+       font=F(20),fill=RED,anchor="mm")
 footer(d); save(im,"1-the-bell-garden.jpg")
 
 # ---- SHOT 2: circular fountain court, ring hedges ----
